@@ -1,0 +1,14 @@
+{
+  "project_intro": "基于 Go 实现的 Schema 契约注册 API 项目，一款后端服务，完成 Schema 版本注册、兼容性校验与引用生命周期管理。",
+  "mode": "service",
+  "start": "go run ./cmd/schema-registry",
+  "workdir": ".",
+  "env": {
+    "SCHEMA_HTTP_ADDR": "127.0.0.1:18099"
+  },
+  "ready_url": "http://127.0.0.1:18099/healthz",
+  "ready_status": [
+    200
+  ],
+  "startup_timeout": 20
+}
