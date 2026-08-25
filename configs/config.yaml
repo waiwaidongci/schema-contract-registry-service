@@ -1,0 +1,3 @@
+http_addr: ":8099"
+environment: development
+shutdown_seconds: 10
