@@ -1,0 +1,13 @@
+openapi: 3.0.3
+info:
+  title: Schema Registry Service
+  version: 1.0.0
+paths:
+  /healthz: {get: {responses: {'200': {description: healthy}}}}
+  /readyz: {get: {responses: {'200': {description: ready}}}}
+  /v1/namespaces: {get: {responses: {'200': {description: list}}, post: {responses: {'201': {description: created}}}}}
+  /v1/schemas: {get: {responses: {'200': {description: list}}, post: {responses: {'201': {description: created}}}}}
+  /v1/schemas/{namespace}/{name}/versions: {get: {responses: {'200': {description: list}}, post: {responses: {'201': {description: created}}}}}
+  /v1/schemas/{namespace}/{name}/versions/{version}/publish: {post: {responses: {'200': {description: published}}}}
+  /v1/schemas/{namespace}/{name}/versions/{version}/compatibility: {post: {responses: {'200': {description: result}}}}
+  /v1/schemas/{namespace}/{name}/versions/{version}/validate: {post: {responses: {'200': {description: result}}}}
