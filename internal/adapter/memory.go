@@ -33,6 +33,11 @@ func (r *MemoryRepository) CreateNamespace(ctx context.Context, n domain.Namespa
 	return nil
 }
 func (r *MemoryRepository) GetNamespace(ctx context.Context, name string) (domain.Namespace, error) {
+	select {
+	case <-ctx.Done():
+		return domain.Namespace{}, ctx.Err()
+	default:
+	}
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	n, ok := r.namespaces[name]
@@ -42,6 +47,11 @@ func (r *MemoryRepository) GetNamespace(ctx context.Context, name string) (domai
 	return n, nil
 }
 func (r *MemoryRepository) ListNamespaces(ctx context.Context) ([]domain.Namespace, error) {
+	select {
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	default:
+	}
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	out := make([]domain.Namespace, 0, len(r.namespaces))
@@ -53,6 +63,11 @@ func (r *MemoryRepository) ListNamespaces(ctx context.Context) ([]domain.Namespa
 }
 func schemaKey(ns, name string) string { return ns + ":" + name }
 func (r *MemoryRepository) CreateSchema(ctx context.Context, s domain.Schema) error {
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	default:
+	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	k := schemaKey(s.Namespace, s.Name)
@@ -64,6 +79,11 @@ func (r *MemoryRepository) CreateSchema(ctx context.Context, s domain.Schema) er
 	return nil
 }
 func (r *MemoryRepository) GetSchema(ctx context.Context, ns, name string) (domain.Schema, error) {
+	select {
+	case <-ctx.Done():
+		return domain.Schema{}, ctx.Err()
+	default:
+	}
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	s, ok := r.schemas[schemaKey(ns, name)]
@@ -73,6 +93,11 @@ func (r *MemoryRepository) GetSchema(ctx context.Context, ns, name string) (doma
 	return s, nil
 }
 func (r *MemoryRepository) ListSchemas(ctx context.Context, ns string) ([]domain.Schema, error) {
+	select {
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	default:
+	}
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	out := []domain.Schema{}
@@ -85,6 +110,11 @@ func (r *MemoryRepository) ListSchemas(ctx context.Context, ns string) ([]domain
 	return out, nil
 }
 func (r *MemoryRepository) CreateVersion(ctx context.Context, id string, v domain.SchemaVersion) error {
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	default:
+	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if _, ok := r.schemasByID(id); !ok {
@@ -117,6 +147,11 @@ func (r *MemoryRepository) keyByID(id string) (string, bool) {
 	return "", false
 }
 func (r *MemoryRepository) GetVersion(ctx context.Context, id string, n int) (domain.SchemaVersion, error) {
+	select {
+	case <-ctx.Done():
+		return domain.SchemaVersion{}, ctx.Err()
+	default:
+	}
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	key, ok := r.keyByID(id)
@@ -134,6 +169,11 @@ func (r *MemoryRepository) GetVersion(ctx context.Context, id string, n int) (do
 	return v, nil
 }
 func (r *MemoryRepository) ListVersions(ctx context.Context, id string) ([]domain.SchemaVersion, error) {
+	select {
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	default:
+	}
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	key, ok := r.keyByID(id)
@@ -152,6 +192,11 @@ func (r *MemoryRepository) ListVersions(ctx context.Context, id string) ([]domai
 	return out, nil
 }
 func (r *MemoryRepository) UpdateVersion(ctx context.Context, id string, v domain.SchemaVersion) error {
+	select {
+	case <-ctx.Done():
+		return ctx.Err()
+	default:
+	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	key, ok := r.keyByID(id)
@@ -168,6 +213,11 @@ func (r *MemoryRepository) UpdateVersion(ctx context.Context, id string, v domai
 	return nil
 }
 func (r *MemoryRepository) FindSchemaByID(ctx context.Context, id string) (domain.Schema, error) {
+	select {
+	case <-ctx.Done():
+		return domain.Schema{}, ctx.Err()
+	default:
+	}
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	s, ok := r.schemasByID(id)
@@ -177,6 +227,11 @@ func (r *MemoryRepository) FindSchemaByID(ctx context.Context, id string) (domai
 	return s, nil
 }
 func (r *MemoryRepository) FindSchemaKey(ctx context.Context, ns, name string) (string, error) {
+	select {
+	case <-ctx.Done():
+		return "", ctx.Err()
+	default:
+	}
 	r.mu.RLock()
 	defer r.mu.RUnlock()
 	k := schemaKey(ns, name)

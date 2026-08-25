@@ -46,7 +46,7 @@ func (s *Service) Search(ctx context.Context, q Query) (QueryResult, error) {
 	if err != nil {
 		return QueryResult{}, err
 	}
-	filtered := items[:0]
+	filtered := make([]domain.Schema, 0, len(items))
 	for _, x := range items {
 		if q.Name != "" && !strings.Contains(x.Name, q.Name) {
 			continue
@@ -102,7 +102,7 @@ func (s *Service) ValidateReferences(ctx context.Context, ns, name string, n int
 	if err := s.validateReferences(ctx, v.References); err != nil {
 		return nil, err
 	}
-	return v.References, nil
+	return copyReferences(v.References), nil
 }
 func (s *Service) CompareWithLatest(ctx context.Context, ns, name string, newDef string) (domain.CompatibilityResult, error) {
 	v, err := s.LatestPublished(ctx, ns, name)
@@ -146,9 +146,14 @@ type BatchValidationResult struct {
 func (s *Service) ValidateBatch(ctx context.Context, ns, name string, items []BatchValidation) ([]BatchValidationResult, error) {
 	out := make([]BatchValidationResult, 0, len(items))
 	for _, item := range items {
+		select {
+		case <-ctx.Done():
+			return out, ctx.Err()
+		default:
+		}
 		r, err := s.Validate(ctx, ns, name, item.Version, item.Payload)
 		if err != nil {
-			return nil, err
+			return out, err
 		}
 		out = append(out, BatchValidationResult{Version: item.Version, Result: r})
 	}

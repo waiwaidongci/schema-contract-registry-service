@@ -17,5 +17,5 @@ func (s *Service) HandleCreateNamespace(ctx context.Context, c CreateNamespaceCo
 type ListNamespaceQuery struct{}
 
 func (s *Service) HandleListNamespaces(ctx context.Context, q ListNamespaceQuery) ([]domain.Namespace, error) {
-	return s.ListNamespaces(context.Background())
+	return s.ListNamespaces(ctx)
 }
