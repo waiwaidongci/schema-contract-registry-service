@@ -1,0 +1,10 @@
+services:
+  schema-registry:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8099:8099"
+    environment:
+      SCHEMA_HTTP_ADDR: ":8099"
+      SCHEMA_ENV: docker
